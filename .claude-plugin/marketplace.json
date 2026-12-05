@@ -11,24 +11,28 @@
       "name": "think",
       "description": "Structured reasoning through the ADI cycle (abduction, deduction, induction, audit, decide) for decisions with more than one plausible answer",
       "source": "./skills/think",
+      "license": "MIT",
       "category": "productivity"
     },
     {
       "name": "dialectic",
       "description": "The blind solver and discriminator method: a fresh solver gets the task without your options, a discriminator checks both positions against the code and the measurements, and the answer is a synthesis of which both are special cases; role agents refute a responsible decision",
       "source": "./skills/dialectic",
+      "license": "MIT",
       "category": "productivity"
     },
     {
       "name": "verify",
       "description": "Verify a finished result against a standard using a fresh sub-agent with context isolation, so it judges the artifact rather than the reasoning that produced it",
       "source": "./skills/verify",
+      "license": "MIT",
       "category": "development"
     },
     {
       "name": "techdoc",
       "description": "Rewrite a draft into the technical documentation register: name the kind of page, lead with what it is and who it is for, make every step verifiable, document the failure path, and strip the structural tells of generated prose",
       "source": "./skills/techdoc",
+      "license": "MIT",
       "category": "productivity"
     },
     {
