@@ -4,7 +4,7 @@
   "description": "The owner's agentic toolset in one place: own reasoning and verification skills, plus open-source plugins referenced upstream at a pinned commit",
   "owner": {
     "name": "Aleksandr Petrov",
-    "email": "27alpetr@gmail.com"
+    "email": "petrov@sanch.pet"
   },
   "plugins": [
     {
