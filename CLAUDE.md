@@ -17,7 +17,7 @@ An own plugin belongs here only if all three hold:
 1. Create the directory under `skills/`, `hooks/`, or `mcp/`.
 2. Add `.claude-plugin/plugin.json` with name, version, description, author.
 3. Add the content: `skills/<skill>/SKILL.md`, or `hooks/hooks.json` plus `scripts/`.
-4. Register it in `.claude-plugin/marketplace.json`. The description must match `plugin.json` exactly.
+4. Register it in `.claude-plugin/marketplace.json` with `"license": "MIT"`. The description must match `plugin.json` exactly.
 5. Add a row to the README table.
 6. Bump the version of any plugin whose content changed — one bump per branch, not per commit.
 

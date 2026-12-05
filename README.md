@@ -45,3 +45,7 @@ Own plugins are grouped by their primary component type. A plugin is a directory
 ## Validation
 
 `claude plugin validate .` at the root checks manifests and `source` syntax; the per-plugin form also parses frontmatter. Neither checks that a `source` resolves, so a renamed directory or a moved upstream path is caught only by installing: `CLAUDE_CONFIG_DIR=$(mktemp -d) claude plugin marketplace add ./ && claude plugin install <plugin>@armamentarium`.
+
+## License
+
+The own plugins and the scripts are [MIT](LICENSE). Upstream plugins are only referenced here and keep their own licenses, listed in `marketplace.json`.
