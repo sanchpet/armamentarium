@@ -41,8 +41,8 @@
       "source": {
         "source": "github",
         "repo": "GoogleChrome/modern-web-guidance",
-        "ref": "v1.0.0",
-        "sha": "4dd968349e54ca45a05dd5c818fb035c9054b022"
+        "ref": "v1.0.4",
+        "sha": "583b65a74d801452949eee62242c1e432b804b1e"
       },
       "category": "development",
       "license": "Apache-2.0"
@@ -67,8 +67,8 @@
         "source": "git-subdir",
         "url": "https://github.com/pbakaus/impeccable.git",
         "path": "plugin",
-        "ref": "skill-v4.10.0",
-        "sha": "b49177d32788f2dc585c42831d845dacf1ebed2c"
+        "ref": "skill-v4.13.2",
+        "sha": "179c3919db60d1b097268e241c96cd198698a929"
       },
       "category": "design",
       "license": "Apache-2.0"
