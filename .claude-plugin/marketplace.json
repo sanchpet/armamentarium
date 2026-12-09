@@ -48,19 +48,6 @@
       "license": "Apache-2.0"
     },
     {
-      "name": "codex",
-      "description": "Use Codex from Claude Code to review code or delegate tasks.",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/openai/codex-plugin-cc.git",
-        "path": "plugins/codex",
-        "ref": "v1.0.6",
-        "sha": "db52e28f4d9ded852ab3942cea316258ae4ef346"
-      },
-      "category": "development",
-      "license": "Apache-2.0"
-    },
-    {
       "name": "impeccable",
       "description": "Design fluency for frontend development. 1 skill with 24 commands (/impeccable polish, /impeccable audit, /impeccable critique, etc.) and curated anti-pattern detection.",
       "source": {

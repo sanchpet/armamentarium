@@ -27,7 +27,6 @@ Referenced, not copied: `marketplace.json` names the upstream repository, the ta
 | Plugin | Upstream | Pinned | Runs code outside the pin |
 |---|---|---|---|
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `v1.0.0` | Yes: every search runs `npx modern-web-guidance@latest`, the newest npm release, whatever the pin. |
-| `codex` | [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) (`plugins/codex`) | `v1.0.6` | Hooks on session start, end and stop run its bundled scripts; the scripts are pinned, the Codex CLI they call is not. |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (`plugin`) | `skill-v4.10.0` | Hooks on session start, every `Edit`/`Write` and stop run its launcher, which downloads the engine binary from the upstream releases on first use; the binary's sha256 is in the pinned files, so it is covered by the pin. Not covered: live mode's Apply can start the `codex` or `claude` CLI with permission checks off unless `IMPECCABLE_LIVE_COPY_AGENT=chat` is set. |
 
 The last column is where the pin stops protecting: a plugin that fetches or calls code at run time executes whatever that code is today.
