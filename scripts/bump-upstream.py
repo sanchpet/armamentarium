@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Move each upstream plugin's pin to the newest tag of its series and describe what changed.
+"""Move each upstream plugin's pin to the newest tag of its series (or the head of
+its branch, for an upstream without tags) and describe what changed.
 
 Rewrites .claude-plugin/marketplace.json in place and writes the PR body to the
 path given as the first argument. Exits 0 with no file written when every pin
@@ -84,10 +85,17 @@ def main(body_path):
         if isinstance(source, str) or "ref" not in source:
             continue
         repo = repo_of(source)
-        tag = newest_tag(repo, source["ref"])
-        if tag is None or tag == source["ref"]:
-            continue
-        sha = api(f"repos/{repo}/commits/{tag}")["sha"]
+        if VERSION.match(source["ref"]):
+            tag = newest_tag(repo, source["ref"])
+            if tag is None or tag == source["ref"]:
+                continue
+            sha = api(f"repos/{repo}/commits/{tag}")["sha"]
+        else:
+            # An upstream without tags is pinned to a branch: follow its head.
+            tag = source["ref"]
+            sha = api(f"repos/{repo}/commits/{tag}")["sha"]
+            if sha == source["sha"]:
+                continue
         compare = api(f"repos/{repo}/compare/{source['sha']}...{sha}")
         prefix = source.get("path", "").strip("/")
         files = [
@@ -97,13 +105,21 @@ def main(body_path):
         ]
         gated = [f for f in files if EXECUTABLE.search(f)]
 
-        lines = [
-            f"### `{plugin['name']}`: {source['ref']} → {tag}",
-            "",
-            f"[Compare](https://github.com/{repo}/compare/{source['ref']}...{tag}) · "
-            f"[Release](https://github.com/{repo}/releases/tag/{tag}) · "
-            f"{len(files)} files changed in the plugin",
-        ]
+        if tag == source["ref"]:
+            lines = [
+                f"### `{plugin['name']}`: {tag} {source['sha'][:7]} → {sha[:7]}",
+                "",
+                f"[Compare](https://github.com/{repo}/compare/{source['sha']}...{sha}) · "
+                f"{len(files)} files changed in the plugin",
+            ]
+        else:
+            lines = [
+                f"### `{plugin['name']}`: {source['ref']} → {tag}",
+                "",
+                f"[Compare](https://github.com/{repo}/compare/{source['ref']}...{tag}) · "
+                f"[Release](https://github.com/{repo}/releases/tag/{tag}) · "
+                f"{len(files)} files changed in the plugin",
+            ]
         if compare.get("files") is not None and len(compare["files"]) >= 300:
             lines.append("")
             lines.append("The compare API caps the list at 300 files; read the compare page in full.")
@@ -123,7 +139,7 @@ def main(body_path):
         f.write("\n")
     with open(body_path, "w", encoding="utf-8") as f:
         f.write(
-            "Upstream plugins have new tags. The pin covers the plugin's files; "
+            "Upstream plugins have moved. The pin covers the plugin's files; "
             "anything a plugin fetches at run time is outside it (see the README).\n\n"
         )
         f.write("\n\n".join(sections) + "\n")

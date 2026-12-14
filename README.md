@@ -28,12 +28,13 @@ Referenced, not copied: `marketplace.json` names the upstream repository, the ta
 |---|---|---|---|
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `v1.0.0` | Yes: every search runs `npx modern-web-guidance@latest`, the newest npm release, whatever the pin. |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (`plugin`) | `skill-v4.10.0` | Hooks on session start, every `Edit`/`Write` and stop run its launcher, which downloads the engine binary from the upstream releases on first use; the binary's sha256 is in the pinned files, so it is covered by the pin. Not covered: live mode's Apply can start the `codex` or `claude` CLI with permission checks off unless `IMPECCABLE_LIVE_COPY_AGENT=chat` is set. |
+| `socratic-tutor` | [janestreet/agent_skills](https://github.com/janestreet/agent_skills) (`socratic-tutor`) | `master` at `45a7e47` | No: one `SKILL.md`, no hooks, MCP or scripts. |
 
 The last column is where the pin stops protecting: a plugin that fetches or calls code at run time executes whatever that code is today.
 
 ### Updates
 
-`bump-upstream` runs every Monday (and on demand). For each upstream plugin it finds the newest tag in the series of the pinned one (`skill-v4.10.0` follows `skill-v*`, not the repository's `engine-v*` releases), moves the pin, and opens one PR listing, per plugin, the compare link and the changed files that run code or steer the agent (`SKILL.md`, hooks, MCP, agents, commands, scripts). Merging the PR is the update; nothing reaches the agent before that.
+`bump-upstream` runs every Monday (and on demand). For each upstream plugin it finds the newest tag in the series of the pinned one (`skill-v4.10.0` follows `skill-v*`, not the repository's `engine-v*` releases), or the head of the branch for an upstream that has no tags, moves the pin, and opens one PR listing, per plugin, the compare link and the changed files that run code or steer the agent (`SKILL.md`, hooks, MCP, agents, commands, scripts). Merging the PR is the update; nothing reaches the agent before that.
 
 Repository setting it relies on: Actions may create pull requests.
 
