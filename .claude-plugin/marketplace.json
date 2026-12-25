@@ -36,6 +36,13 @@
       "category": "productivity"
     },
     {
+      "name": "socratic-editor",
+      "description": "Feedback on an author's own draft by questions instead of rewrites: findings on meaning are reached by walking the author back to the source one question at a time, mechanics are located and named, and replacement wording is never produced",
+      "source": "./skills/socratic-editor",
+      "license": "MIT",
+      "category": "learning"
+    },
+    {
       "name": "modern-web-guidance",
       "description": "Keep your coding agent up to date with the latest web best practices",
       "source": {
