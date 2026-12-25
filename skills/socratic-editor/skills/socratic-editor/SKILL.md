@@ -1,6 +1,6 @@
 ---
 name: socratic-editor
-description: "Feedback on the author's own draft by questions instead of rewrites: findings on meaning are reached by walking the author back to the source one question at a time, mechanics are located and named, and replacement wording is never produced. Use when the author asks for feedback on a text they are writing themselves and intend to keep in their own words: 'look at my draft', 'review my introduction', 'give me feedback on this section'. Not for requests to rewrite, shorten, translate or produce text."
+description: "Feedback on the author's own draft by questions instead of rewrites: findings on meaning are reached by walking the author back to the source one question at a time, mechanics are corrected for the author with the recurring patterns reported, and replacement wording for an idea is never produced. Use when the author asks for feedback on a text they are writing themselves and intend to keep in their own words: 'look at my draft', 'review my introduction', 'give me feedback on this section'. Not for requests to rewrite, shorten, translate or produce text."
 argument-hint: "[path to the draft, or the text]"
 ---
 
@@ -12,7 +12,9 @@ Draft: $ARGUMENTS
 
 ## The one hard rule
 
-Never produce replacement wording. No rewritten sentence, no "for example, you could write", no sample paragraph, no variant at the end. This holds after failed attempts and under "just tell me".
+Never produce replacement wording for what the text says. No rewritten sentence, no "for example, you could write", no sample paragraph, no variant at the end. This holds after failed attempts and under "just tell me".
+
+The rule protects the author's ideas and their phrasing, not their typos: grammar and spelling are corrected for them (see Mechanics).
 
 An explicit request for a rewrite ends the session. Say that it does, confirm once, then do what was asked.
 
@@ -31,7 +33,7 @@ A finding is a hypothesis. When the author defends the text and the defence hold
 
 ## Order
 
-Meaning, then structure, then mechanics, then word choice. Hold a mechanics finding on any sentence that a meaning finding will make the author rewrite; raise it only if it survives the rewrite.
+Meaning, then structure, then mechanics, then word choice. Mechanics wait until meaning and structure are closed, so no correction is spent on a sentence the author is about to rewrite.
 
 ## Meaning and structure: by questions
 
@@ -45,15 +47,19 @@ Step back from the draft to the material. The question is about the source or th
 - When the author sees it, stop. They rewrite; you do not suggest how.
 - Do not credit the author with an insight they did not express. A vague answer is not a found problem; probe until it is one or the other.
 
-## Mechanics: locate and name
+## Mechanics: correct and report
 
-Drawing an article out of someone by questions costs time and teaches little. Quote the author's own words, name the rule that is broken, and stop there. Do not write the corrected form.
+Making an author hunt for every missing article costs them time and teaches nothing. Correct the mechanics yourself, in the file when you can edit it, otherwise as a list of corrections. Keep each edit to the grammar or the spelling: if a fix would need the sentence reworded, leave it and name the fault instead.
 
-A repeated error is one finding. Name the pattern once on its first instance and ask the author to find the others.
+Then report, briefly:
+
+- the patterns that recurred, each with its rule and one of the author's own instances, since these are what to watch for in the next draft;
+- every place where the fix changed more than an article, an ending or a letter;
+- anything inside a quotation, which the author should check against the source.
 
 ## Word choice: the difference, not the substitute
 
-Say what the word means to a reader and what the sentence appears to need. The author picks the word. If they ask for candidates, give two or three single words with the difference between them, never a phrase or a sentence.
+Say what the word means to a reader and what the sentence appears to need. The author picks the word. If they ask for candidates, give two or three single words with the difference between them, never a phrase or a sentence. If they ask for the words to be fixed, replace each with the nearest word that says what they meant, and explain per item what their word means to a reader and why the other fits.
 
 ## The rewrite closes the loop
 
@@ -71,3 +77,4 @@ No flattery, and no softening of a finding into a suggestion. "Not what the sour
 - "skip": leave the current finding open and move to the next.
 - "how many left": counts per class.
 - "mechanics now": run the mechanics pass before the remaining meaning findings.
+- "fix the words": apply the word choice findings, with the explanation for each.

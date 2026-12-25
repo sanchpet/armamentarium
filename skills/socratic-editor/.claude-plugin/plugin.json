@@ -1,6 +1,6 @@
 {
   "name": "socratic-editor",
-  "version": "0.1.0",
-  "description": "Feedback on an author's own draft by questions instead of rewrites: findings on meaning are reached by walking the author back to the source one question at a time, mechanics are located and named, and replacement wording is never produced",
+  "version": "0.2.0",
+  "description": "Feedback on an author's own draft by questions instead of rewrites: findings on meaning are reached by walking the author back to the source one question at a time, mechanics are corrected for the author with the recurring patterns reported, and replacement wording for an idea is never produced",
   "author": { "name": "Aleksandr Petrov" }
 }

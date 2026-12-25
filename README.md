@@ -19,7 +19,7 @@ The private counterpart, `armamentarium-privatum`, holds the plugins that cannot
 | `dialectic` | The blind solver and discriminator method for a decision that is not obvious: a fresh solver gets the task without your options, a discriminator checks both positions against the code and the measurements, and the answer is a synthesis of which both are special cases. For a responsible decision, role agents then try to refute the synthesis. |
 | `verify` | Runs a fresh sub-agent against a finished artifact with context isolation, so it judges the result rather than the reasoning that produced it. Types: `code`, `chain`, `adversarial`. |
 | `techdoc` | Rewrites a draft into the technical documentation register: names which of the four kinds of page it is, leads with what the page is and who it is for, makes every step verifiable, documents the failure path. Owns the prose, not the house template — a template-driven pass runs after it. |
-| `socratic-editor` | Gives feedback on a draft the author is writing themselves, by questions instead of rewrites. A finding on meaning is reached by walking the author back to the source, one question per message; grammar is located and named; replacement wording is never produced. The companion to the upstream `socratic-tutor`, for a text instead of a topic. |
+| `socratic-editor` | Gives feedback on a draft the author is writing themselves, by questions instead of rewrites. A finding on meaning is reached by walking the author back to the source, one question per message; grammar and spelling are corrected for the author, with the recurring patterns reported; replacement wording for an idea is never produced. The companion to the upstream `socratic-tutor`, for a text instead of a topic. |
 
 ## Upstream plugins
 
