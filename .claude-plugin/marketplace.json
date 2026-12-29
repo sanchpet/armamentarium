@@ -43,6 +43,13 @@
       "category": "learning"
     },
     {
+      "name": "upstream",
+      "description": "Take a defect seen in third-party software upstream: investigate whether the project already knows and what the cause is, then report it as an issue, and as a pull request where the project's rules allow one before triage",
+      "source": "./skills/upstream",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
       "name": "modern-web-guidance",
       "description": "Keep your coding agent up to date with the latest web best practices",
       "source": {
