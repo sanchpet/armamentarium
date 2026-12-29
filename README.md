@@ -20,6 +20,7 @@ The private counterpart, `armamentarium-privatum`, holds the plugins that cannot
 | `verify` | Runs a fresh sub-agent against a finished artifact with context isolation, so it judges the result rather than the reasoning that produced it. Types: `code`, `chain`, `adversarial`. |
 | `techdoc` | Rewrites a draft into the technical documentation register: names which of the four kinds of page it is, leads with what the page is and who it is for, makes every step verifiable, documents the failure path. Owns the prose, not the house template — a template-driven pass runs after it. |
 | `socratic-editor` | Gives feedback on a draft the author is writing themselves, by questions instead of rewrites. A finding on meaning is reached by walking the author back to the source, one question per message; grammar and spelling are corrected for the author, with the recurring patterns reported; replacement wording for an idea is never produced. The companion to the upstream `socratic-tutor`, for a text instead of a topic. |
+| `upstream` | Takes a defect seen in third-party software to its project. `investigation` finds out whether the project already knows, what the cause is and what it accepts from outsiders, and files nothing. `bug` files the issue in the project's own form, and a pull request where its rules allow one before triage. |
 
 ## Upstream plugins
 
