@@ -49,6 +49,8 @@ If one fails, offer the fix in the issue in one sentence and stop. An unwanted p
 ## Step 4: open the pull request
 
 - Fork, unless the user has push access; branch from the branch the project targets.
+- Clone outside the directories that carry an employer's git identity. An `includeIf` on the path sets name, email and signing key together, and overriding the email alone leaves a commit signed by the wrong key. If a clone is in the wrong place, move it instead of overriding fields.
+- Before the first push, check `git log -1 --format='%an <%ae> %GK'` and that the signing key is on the user's hosting account (`gh api users/<login>/ssh_signing_keys`). After the push, `gh api repos/<owner>/<repo>/commits/<sha> --jq .commit.verification` has to say `verified: true`. A valid local signature (`%G?` is `G`) does not prove that. If it is not verified, look for the user's registered key first and sign again before reporting.
 - Change only what the defect needs, in the style of the surrounding code. Run the project's own checks and tests.
 - Follow the project's commit rules, sign-off included when it uses DCO.
 - Fill in its template honestly: what was tested, what was not, and what the fix depends on. Link the issue.

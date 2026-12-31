@@ -1,6 +1,6 @@
 {
   "name": "upstream",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Take a defect seen in third-party software upstream: investigate whether the project already knows and what the cause is, then report it as an issue, and as a pull request where the project's rules allow one before triage",
   "author": { "name": "Aleksandr Petrov" }
 }
